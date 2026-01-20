@@ -166,7 +166,7 @@ def w11(A, v):
     Returns:
     Numpy array of shape (N, 1) giving the matrix-vector product Av
     """
-    return None
+    return A @ v
 
 
 def w12(A, v):
@@ -179,7 +179,7 @@ def w12(A, v):
     Numpy array of shape (N, 1) giving the matrix-vector product of the inverse
     of A and v: A^-1 v
     """
-    return None
+    return np.linalg.inv(A) @ v
 
 
 def w13(u, v):
@@ -193,7 +193,7 @@ def w13(u, v):
 
     Hint: .T
     """
-    return None
+    return np.linalg.inv(u) @ v
 
 
 def w14(v):
