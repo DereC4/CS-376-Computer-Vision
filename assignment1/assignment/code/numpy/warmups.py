@@ -11,7 +11,13 @@ def w1(X):
 
     Hint: Trust that numpy will do the right thing
     """
-    return None
+    """
+    X = np.array([[1, 2], [3, 4]])
+    Y = X * 10 + 100
+    # Y = [[110, 120], [130, 140]]
+    """
+    
+    return X * 10 + 100
 
 
 def w2(X, Y):
