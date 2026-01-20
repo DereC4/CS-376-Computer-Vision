@@ -31,7 +31,8 @@ def w2(X, Y):
 
     Hint: Trust that numpy will do the right thing
     """
-    return None
+    Z = X + 10 * Y
+    return Z
 
 
 def w3(X, Y):
@@ -45,7 +46,8 @@ def w3(X, Y):
 
     Hint: By analogy to +, * will do the same thing
     """
-    return None
+    Z = (X * Y) - 10
+    return Z
 
 
 def w4(X, Y):
@@ -66,9 +68,10 @@ def w4(X, Y):
         a * b = [[2,4],
                  [3,6]]
     Is this matrix multiplication?
-
+# this is elementwise multiplication aka 0,0 times 0, 0 and so on
     """
-    return None
+    
+    return X @ Y
 
 
 def w5(X):
@@ -81,7 +84,7 @@ def w5(X):
 
     Hint: Check .astype() !
     """
-    return None
+    return X.astype(np.int32)
 
 
 def w6(X, Y):
@@ -94,7 +97,7 @@ def w6(X, Y):
     A numpy array Z such that Z[i] = float(X[i]) / float(Y[i])
 
     """
-    return None
+    return X.astype(np.float64) / Y.astype(np.float64)
 
 
 def w7(X):
@@ -110,7 +113,7 @@ def w7(X):
     1) np.reshape
     2) You can specify an unknown dimension as -1
     """
-    return None
+    return X.reshape(X.shape[0] * X.shape[1], 1)
 
 
 def w8(N):
@@ -124,7 +127,7 @@ def w8(N):
     Hint: The error "data type not understood" means you probably called
     np.ones or np.zeros with two arguments, instead of a tuple for the shape
     """
-    return None
+    return np.zeros((N, N * 2))
 
 
 def w9(X):
@@ -137,7 +140,8 @@ def w9(X):
 
     Hint: Try boolean array indexing
     """
-    return None
+    mask = X > 0.5
+    return mask
 
 
 def w10(N):
@@ -150,7 +154,7 @@ def w10(N):
 
     Hint: np.arange
     """
-    return None
+    return np.arange(N)
 
 
 def w11(A, v):
