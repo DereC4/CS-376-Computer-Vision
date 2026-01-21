@@ -230,7 +230,7 @@ def w16(X):
 
     Hint: np.sum
     """
-    return None
+    return np.sum(X)
 
 
 def w17(X):
@@ -243,7 +243,8 @@ def w17(X):
 
     Hint: np.sum has an optional "axis" argument
     """
-    return None
+    Y = np.sum(X, axis = 1)
+    return Y
 
 
 def w18(X):
@@ -256,7 +257,8 @@ def w18(X):
 
     Hint: Same as above
     """
-    return None
+    S = np.sum(X, axis = 0)
+    return S
 
 
 def w19(X):
@@ -269,7 +271,7 @@ def w19(X):
 
     Hint: np.sum has an optional "keepdims" argument
     """
-    return None
+    return np.sum(X, axis = 1, keepdims = True)
 
 
 def w20(X):
@@ -280,4 +282,4 @@ def w20(X):
     Returns:
     A numpy array S of shape (N, 1) where S[i] is the L2 norm of row i of X
     """
-    return None
+    return np.sqrt(np.sum(X ** 2, axis=1, keepdims=True))
