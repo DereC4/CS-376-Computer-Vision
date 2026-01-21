@@ -193,7 +193,7 @@ def w13(u, v):
 
     Hint: .T
     """
-    return np.linalg.inv(u) @ v
+    return u.T @ v
 
 
 def w14(v):
@@ -205,7 +205,7 @@ def w14(v):
     The L2 norm of v: norm = (sum_i^N v[i]^2)^(1/2)
     You MAY NOT use np.linalg.norm
     """
-    return None
+    return np.sqrt(np.sum(v ** 2))
 
 
 def w15(X, i):
@@ -217,7 +217,7 @@ def w15(X, i):
     Returns:
     Numpy array of shape (M,) giving the ith row of X
     """
-    return None
+    return X[i]
 
 
 def w16(X):
