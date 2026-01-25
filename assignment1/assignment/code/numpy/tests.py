@@ -144,7 +144,8 @@ def t7(X):
     4) Elementwise operations between an array of shape (N, M) and an array of
        shape (N,) won't work -- try reshaping
     """
-    return None
+    normalized = np.linalg.norm(X, axis=1, keepdims=True)
+    return X / normalized
 
 
 def t8(X):
@@ -164,7 +165,9 @@ def t8(X):
     2) Normalize the rows individually
     3) You may have to reshape
     """
-    return None
+    means = X.mean(axis=1, keepdims=True) #keep shape for broadcasting (N, 1)
+    st = X.std(axis = 1, keepdims= True)
+    return (X - means) / st
 
 
 def t9(q, k, v):
