@@ -215,7 +215,16 @@ def t10(Xs):
     5) Our 3-line solution uses no loops, and uses the algebraic trick from the
        next problem.
     """
-    return None
+    L = len(Xs)
+    centroids = []
+    for X in Xs:
+        centroids.append(X.mean(axis=0))
+    R = np.zeros((L, L))
+    for i in range(L):
+        for j in range(L):
+            diff = centroids[i] - centroids[j]
+            R[i, j] = np.linalg.norm(diff)
+    return R
 
 
 def t11(X):
@@ -242,7 +251,7 @@ def t11(X):
     """
     sq = np.sum(X**2, axis=1,keepdims=True)
     squared = sq + sq.T - 2 * X @ X.T
-    return np.sart(np.maximum(squared, 0))
+    return np.sqrt(np.maximum(squared, 0))
 
 
 def t12(X, Y):
@@ -260,7 +269,11 @@ def t12(X, Y):
 
     Hints: Similar to previous problem
     """
-    return None
+    X_sq = np.sum(X**2, axis=1, keepdims=True)  
+    Y_sq = np.sum(Y**2, axis=1, keepdims=True)  
+    D_squared = X_sq + Y_sq.T - 2 * X @ Y.T
+
+    return np.sqrt(np.maximum(D_squared, 0))
 
 
 def t13(q, V):
@@ -277,7 +290,7 @@ def t13(q, V):
 
     Hint: np.argmax
     """
-    return None
+    return np.argmax(q @ V.T)
 
 
 def t14(X, y):
