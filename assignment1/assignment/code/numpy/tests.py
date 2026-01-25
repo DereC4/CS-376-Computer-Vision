@@ -240,7 +240,9 @@ def t11(X):
        causing the square root to crash. Just take max(0, value) before the
        square root. Seems to occur on Macs.
     """
-    return None
+    sq = np.sum(X**2, axis=1,keepdims=True)
+    squared = sq + sq.T - 2 * X @ X.T
+    return np.sart(np.maximum(squared, 0))
 
 
 def t12(X, Y):
