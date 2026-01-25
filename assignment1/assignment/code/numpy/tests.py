@@ -189,7 +189,9 @@ def t9(q, k, v):
     2) Recall that np.sum has useful "axis" and "keepdims" options
     3) np.exp and friends apply elementwise to arrays
     """
-    return None
+    first = np.sum((q - k)**2, axis = 1, keepdims=True)
+    weights = np.exp(-first)
+    return np.sum(weights * v)
 
 
 def t10(Xs):
