@@ -78,7 +78,8 @@ def t4(R, X):
        by the matrix R.
     2) .T gives the transpose of a matrix
     """
-    return None
+    # need 3, N x
+    return (R @ X.T).T
 
 
 def t5(X):
@@ -98,7 +99,8 @@ def t5(X):
        from rows y0 to (but not including!) y1
        from columns x0 (but not including!) x1
     """
-    return None
+    # have to slice X[y0:y1, x0:x1]
+    return X[0:4, 0:4] - X[-4:,-4:] 
 
 
 def t6(N):
