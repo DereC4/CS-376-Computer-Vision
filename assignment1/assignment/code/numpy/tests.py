@@ -115,7 +115,12 @@ def t6(N):
     Par: 6 lines
     Instructor: 5 lines
     """
-    return None
+    theMatrix = np.ones((N, N)) # needs to be a tuple
+    theMatrix[:5, :] = 0
+    theMatrix[-5:, :] = 0
+    theMatrix[:, :5] = 0
+    theMatrix[:, -5:] = 0
+    return theMatrix
 
 
 def t7(X):
