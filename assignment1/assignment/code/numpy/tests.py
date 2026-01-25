@@ -34,7 +34,10 @@ def t2(X):
     2) np.argmin
     3) Watch rows and columns!
     """
-    return None
+    # xv = lambda(v)
+    eigenvalues, eigenvectors = np.linalg.eig(X)
+    result = np.argmin(eigenvalues)
+    return eigenvectors[:, result]
 
 
 def t3(X):
@@ -54,7 +57,8 @@ def t3(X):
     2) X[S] = v assigns the value v to all entires of X corresponding to
        true values of S.
     """
-    return None
+    X[X < 0] = 0
+    return X
 
 
 def t4(R, X):
