@@ -307,7 +307,8 @@ def t14(X, y):
 
     Hint: np.linalg.lstsq or np.linalg.solve
     """
-    return None
+    result = np.linalg.lstsq(X, y, rcond=None)
+    return result[0]
 
 
 def t15(X, Y):
@@ -325,7 +326,7 @@ def t15(X, Y):
 
     Hint: np.cross
     """
-    return None
+    return np.cross(X, Y)
 
 
 def t16(X):
@@ -345,7 +346,7 @@ def t16(X):
     1) If it doesn't broadcast, reshape or np.expand_dims
     2) X[:, -1] gives the last column of X
     """
-    return None
+    return X[:, :-1] / X[:, -1:]
 
 
 def t17(X):
@@ -363,7 +364,7 @@ def t17(X):
 
     Hint: np.hstack, np.ones
     """
-    return None
+    return np.hstack([X, np.ones((X.shape[0], 1))])
 
 
 def t18(N, r, x, y):
@@ -387,7 +388,9 @@ def t18(N, r, x, y):
     it without them, but np.meshgrid and np.arange are easier to understand. 
     2) Arrays have an astype method
     """
-    return None
+    a, b = np.meshgrid(np.arange(N), np.arange(N))
+    distances = np.sqrt((a - x)**2 + (b - y)**2)
+    return (distances < r).astype(float)
 
 
 def t19(N, s, x, y):
@@ -405,7 +408,9 @@ def t19(N, s, x, y):
     Par: 3 lines
     Instructor: 2 lines
     """
-    return None
+    J, I = np.meshgrid(np.arange(N), np.arange(N))
+    distsq = (J - x)**2 + (I-y)**2
+    return np.exp(-distsq / s**2)
 
 
 def t20(N, v):
@@ -427,4 +432,7 @@ def t20(N, v):
        (The sign of the numerator tells which side the point is on)
     2) np.abs
     """
-    return None
+    J, I = np.meshgrid(np.arange(N), np.arange(N))
+    a, b, c = v[0], v[1], v[2]
+    numerator = np.abs(a * J + b * I + c)
+    return numerator / np.sqrt(a**2 + b**2)
