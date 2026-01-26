@@ -23,6 +23,8 @@ def colormapArray(X, colors):
 
 if __name__ == "__main__":
     colors = np.load("mysterydata/colors.npy")
+    print(colors.shape)
+    print(colors.dtype)
     data = np.load("mysterydata/mysterydata4.npy")
 
 
