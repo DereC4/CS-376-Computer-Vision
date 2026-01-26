@@ -27,5 +27,7 @@ if __name__ == "__main__":
     print(colors.dtype)
     data = np.load("mysterydata/mysterydata4.npy")
 
+    data2 = np.load("mysterydata/mysterydata2.npy")
+
 
     pdb.set_trace()
