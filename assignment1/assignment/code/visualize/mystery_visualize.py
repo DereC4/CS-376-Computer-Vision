@@ -27,7 +27,9 @@ if __name__ == "__main__":
     print(colors.dtype)
     data = np.load("mysterydata/mysterydata4.npy")
 
-    data2 = np.load("mysterydata/mysterydata2.npy")
-
-
+    corrected = np.log1p(np.load("mysterydata/mysterydata2.npy"))
+    corrected_norm = (corrected - corrected.min()) / (corrected.max() - corrected.min())
+    plt.imsave("vis2_channel0.png", corrected_norm[:, :, 0], cmap='plasma')
+    plt.imsave("vis2_channel1.png", corrected_norm[:, :, 1], cmap='plasma')
+    
     pdb.set_trace()
