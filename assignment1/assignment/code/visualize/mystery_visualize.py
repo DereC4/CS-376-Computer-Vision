@@ -17,8 +17,24 @@ def colormapArray(X, colors):
     Outputs:
         a HxW uint8 image using the given colormap. See the Bewares
     """
-
-    return None
+    
+    # ok so we want to convert grayscale img 0 or 1 vals, into a RGB image
+    # using a custom colormap
+    # return that rgb array
+    N = colors.shape[0]
+    # X * (N - 1) gives values in [0, N-1]
+    # We want to convert X values into color indices from 0 to N - 1
+    # N is colors available
+    # Multiplying X by N-1 gives us the lookup of the color at said index
+    
+    indices = np.clip(X * (N - 1), 0, N - 1).astype(np.int32)
+    rgb = colors[indices] 
+    # fancy indexing used to lookup rgb color for each index
+    # we then multiply by 255 to convert from 0, 1 range to 0, 255 byte range
+    # 255 values fit in 8 bits
+    rgb_uint8 = (rgb * 255).astype(np.uint8)
+    
+    return rgb_uint8
 
 
 if __name__ == "__main__":
@@ -37,6 +53,11 @@ if __name__ == "__main__":
         plt.imsave("vis3_%d.png" % i, X[:,:,i])
     vmin = np.nanmin(X)
     vmax = np.nanmax(X)
+    plt.imsave("vis3_channel0.png", X[:, :, 0], cmap='plasma', vmin=vmin, vmax=vmax)
+    plt.imsave("vis3_channel1.png", X[:, :, 1], cmap='plasma', vmin=vmin, vmax=vmax)
+    
+    # using nanmin gets valid numbers that map non NAN pixels to colors
+    
     pdb.set_trace()
     # use n to next
     # l to list
