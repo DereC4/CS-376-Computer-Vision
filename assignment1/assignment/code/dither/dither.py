@@ -71,7 +71,11 @@ def quantize(v, palette):
     return the index of the closest value
     """
     # and another day begins...
-    return 0
+    # Given single grayscale value v, we will find closest val in palette
+    # use distances calc, it will get how far v is from EVERY color in palette
+    # palette - v uses BROADCASTING, numpy will auto subtract v from each element in the array
+    # argmin will go through that result array and find the smallest value
+    return np.argmin(np.abs(palette-v))
 
 
 def quantizeNaive(IF, palette):
