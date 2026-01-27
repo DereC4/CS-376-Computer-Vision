@@ -92,7 +92,20 @@ def quantizeFloyd(IF, palette):
     """
     Given a floating-point image return quantized version (Floyd-Steinberg)
     """
-    return None
+    working = IF.copy()
+    result = np.zeros(IF.shape, dtype=np.uint8)
+    for i in range(working.shape[0]):
+        for j in range(working.shape[1]):
+            temp2 = working[i, j]
+            temp = quantize(temp2[i, j], palette)
+            result[i, j] = temp
+            error = temp2 - palette[temp]
+            # psuedocode
+            working[i, j + 1] += error * (7/16)
+            working[i + 1, j - 1] += error * (3/16)
+            working[i + 1, j] += error * (5/16)
+            working[i + 1, j + 1] += error * (1/16)
+    return working
 
 
 def quantizeFloydGamma(IF, palette):
