@@ -97,14 +97,19 @@ def quantizeFloyd(IF, palette):
     for i in range(working.shape[0]):
         for j in range(working.shape[1]):
             temp2 = working[i, j]
-            temp = quantize(temp2[i, j], palette)
+            temp = quantize(temp2, palette)
             result[i, j] = temp
             error = temp2 - palette[temp]
             # psuedocode
-            working[i, j + 1] += error * (7/16)
-            working[i + 1, j - 1] += error * (3/16)
-            working[i + 1, j] += error * (5/16)
-            working[i + 1, j + 1] += error * (1/16)
+            H, W = working.shape[:2]
+            if j + 1 < W: 
+                working[i, j + 1] += error * (7/16)
+            if i + 1 < H and j - 1 >= 0: 
+                working[i + 1, j - 1] += error * (3/16) 
+            if i + 1 < H: 
+                working[i + 1, j] += error * (5/16)
+            if i + 1 < H and j + 1 < W: 
+                working[i + 1, j + 1] += error * (1/16)
     return working
 
 
