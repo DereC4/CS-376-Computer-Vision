@@ -110,7 +110,7 @@ def quantizeFloyd(IF, palette):
                 working[i + 1, j] += error * (5/16)
             if i + 1 < H and j + 1 < W: 
                 working[i + 1, j + 1] += error * (1/16)
-    return working
+    return result
 
 
 def quantizeFloydGamma(IF, palette):
