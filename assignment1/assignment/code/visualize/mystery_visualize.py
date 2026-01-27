@@ -32,4 +32,12 @@ if __name__ == "__main__":
     plt.imsave("vis2_channel0.png", corrected_norm[:, :, 0], cmap='plasma')
     plt.imsave("vis2_channel1.png", corrected_norm[:, :, 1], cmap='plasma')
     
+    X = np.load("mysterydata/mysterydata3.npy")
+    for i in range(9):
+        plt.imsave("vis3_%d.png" % i, X[:,:,i])
+    vmin = np.nanmin(X)
+    vmax = np.nanmax(X)
     pdb.set_trace()
+    # use n to next
+    # l to list
+    # q to exit
