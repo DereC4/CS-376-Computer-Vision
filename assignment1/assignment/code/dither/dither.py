@@ -81,7 +81,11 @@ def quantize(v, palette):
 def quantizeNaive(IF, palette):
     """Given a floating-point image return quantized version (Naive)"""
     # quantizing multiple
-    return None
+    result = np.zeros(IF.shape, dtype=np.uint8)
+    for i in range(IF.shape[0]):
+        for j in range(IF.shape[1]):
+            result[i, j] = quantize(IF[i, j], palette)
+    return result
 
 
 def quantizeFloyd(IF, palette):
