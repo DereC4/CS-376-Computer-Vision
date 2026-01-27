@@ -70,6 +70,7 @@ def quantize(v, palette):
     Given a scalar v and array of values palette,
     return the index of the closest value
     """
+    # and another day begins...
     return 0
 
 
