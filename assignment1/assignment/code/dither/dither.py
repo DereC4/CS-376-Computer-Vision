@@ -72,7 +72,7 @@ def resizeToSquare(I, maxDim):
         width = int(width * (maxDim / height))
         height = maxDim
     # cv2 does columns, row tuple
-    cv2.resize(I, (width, height))
+    I = cv2.resize(I, (width, height))
     return I
 
 
