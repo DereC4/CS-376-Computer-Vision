@@ -62,6 +62,17 @@ def upscaleNN(I, target_size):
 
 def resizeToSquare(I, maxDim):
     """Given an image, make sure it's no bigger than maxDim on either side"""
+    height,width = I.shape[:2]
+    if (height < maxDim and width < maxDim):
+        return I
+    if width > height:
+        height = int(height * (maxDim / width))
+        width = maxDim
+    else:
+        width = int(width * (maxDim / height))
+        height = maxDim
+    # cv2 does columns, row tuple
+    cv2.resize(I, (width, height))
     return I
 
 
