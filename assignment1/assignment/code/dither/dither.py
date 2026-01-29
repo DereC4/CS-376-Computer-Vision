@@ -86,7 +86,12 @@ def quantize(v, palette):
     # use distances calc, it will get how far v is from EVERY color in palette
     # palette - v uses BROADCASTING, numpy will auto subtract v from each element in the array
     # argmin will go through that result array and find the smallest value
-    return np.argmin(np.abs(palette-v))
+    # return np.argmin(np.abs(palette-v))
+    
+    # Part 2 now, 4.4
+    # make quantize function handle both single grayscale units, as well as RGB vectors
+    # v can be [r, g, b]
+    return np.argmin(np.abs(palette-v), axis=0)
 
 
 def quantizeNaive(IF, palette):
@@ -105,12 +110,15 @@ def quantizeFloyd(IF, palette):
     """
     working = IF.copy()
     result = np.zeros(IF.shape, dtype=np.uint8)
+    
+    # 
     for i in range(working.shape[0]):
         for j in range(working.shape[1]):
-            temp2 = working[i, j]
-            temp = quantize(temp2, palette)
-            result[i, j] = temp
-            error = temp2 - palette[temp]
+            old = working[i, j]
+            new = quantize(old, palette)
+            result[i, j] = new
+            newPixel = palette[new]
+            error = old - newPixel
             # psuedocode
             H, W = working.shape[:2]
             if j + 1 < W: 
