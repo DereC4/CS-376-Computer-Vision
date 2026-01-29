@@ -91,7 +91,10 @@ def quantize(v, palette):
     # Part 2 now, 4.4
     # make quantize function handle both single grayscale units, as well as RGB vectors
     # v can be [r, g, b]
-    return np.argmin(np.abs(palette-v), axis=0)
+    if np.ndim(v) == 0:
+        return np.argmin(np.abs(palette-v)) 
+    distances = np.abs(palette[:, np.newaxis] - v)
+    return np.argmin(distances, axis=0)
 
 
 def quantizeNaive(IF, palette):
@@ -103,6 +106,7 @@ def quantizeNaive(IF, palette):
             result[i, j] = quantize(IF[i, j], palette)
     return result
 
+# python .\dither.py gallery200/ results/ quantizeFloyd --grayscale 0 --numbits 6
 
 def quantizeFloyd(IF, palette):
     """
