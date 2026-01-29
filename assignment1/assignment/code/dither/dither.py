@@ -111,7 +111,6 @@ def quantizeFloyd(IF, palette):
     working = IF.copy()
     result = np.zeros(IF.shape, dtype=np.uint8)
     
-    # 
     for i in range(working.shape[0]):
         for j in range(working.shape[1]):
             old = working[i, j]
