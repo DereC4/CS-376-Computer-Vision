@@ -12,9 +12,7 @@ if __name__ == "__main__":
     indoor_rgb = cv2.cvtColor(indoor, cv2.COLOR_BGR2RGB)
     outdoor_rgb = cv2.cvtColor(outdoor, cv2.COLOR_BGR2RGB)
 
-    # 4.2
-    indoor_lab = cv2.cvtColor(indoor, cv2.COLOR_BGR2LAB)
-    outdoor_lab = cv2.cvtColor(outdoor, cv2.COLOR_BGR2LAB)
+    # 4.1
     
     plt.figure(figsize=(15, 10))
     
@@ -54,6 +52,9 @@ if __name__ == "__main__":
 
     plt.figure(figsize=(15, 10))
     
+    # 4.2
+    indoor_lab = cv2.cvtColor(indoor, cv2.COLOR_BGR2LAB)
+    outdoor_lab = cv2.cvtColor(outdoor, cv2.COLOR_BGR2LAB)
     # rows, cols, index
     plt.subplot(2, 3, 1)
     plt.imshow(indoor_lab[:,:,0], cmap='gray')
