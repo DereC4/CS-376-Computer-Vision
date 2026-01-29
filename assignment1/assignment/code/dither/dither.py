@@ -107,6 +107,7 @@ def quantizeNaive(IF, palette):
     return result
 
 # python .\dither.py gallery200/ results/ quantizeFloyd --grayscale 0 --numbits 6
+# python .\dither.py derexsmp2020/ results/ quantizeFloyd --grayscale 0 --numbits 6
 
 def quantizeFloyd(IF, palette):
     """
