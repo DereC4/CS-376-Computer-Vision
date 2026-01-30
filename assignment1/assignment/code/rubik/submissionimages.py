@@ -26,3 +26,4 @@ def prepare_submission_images(img_path, output_name):
 
 prepare_submission_images('img1.jpg', 'im1.jpg')
 prepare_submission_images('img2.jpg', 'im2.jpg')
+
