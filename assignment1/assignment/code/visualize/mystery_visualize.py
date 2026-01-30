@@ -53,10 +53,24 @@ if __name__ == "__main__":
         plt.imsave("vis3_%d.png" % i, X[:,:,i])
     vmin = np.nanmin(X)
     vmax = np.nanmax(X)
-    plt.imsave("vis3_channel0.png", X[:, :, 0], cmap='plasma', vmin=vmin, vmax=vmax)
-    plt.imsave("vis3_channel1.png", X[:, :, 1], cmap='plasma', vmin=vmin, vmax=vmax)
+    X_fixed = np.nan_to_num(X, nan=vmin)
+    X_norm = (X_fixed - vmin) / (vmax - vmin)
+    plt.imsave("vis3_channel0.png", X_norm[:, :, 0], cmap='gray')
+    plt.imsave("vis3_channel1.png", X_norm[:, :, 1], cmap='gray')
     
     # using nanmin gets valid numbers that map non NAN pixels to colors
+
+    data4 = np.load("mysterydata/mysterydata4.npy")
+    for i in range(9):
+        channel = data4[:, :, i]
+        c_min, c_max = np.nanmin(channel), np.nanmax(channel)
+        if c_max > c_min:
+            channel_norm = (channel - c_min) / (c_max - c_min)
+        else:
+            channel_norm = np.zeros_like(channel)
+        channel_norm = np.nan_to_num(channel_norm, nan=0.0)
+        colored_img = colormapArray(channel_norm, colors)
+        plt.imsave(f"vis4_channel_{i}.png", colored_img)
     
     pdb.set_trace()
     # use n to next
