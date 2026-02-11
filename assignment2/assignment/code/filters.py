@@ -20,12 +20,14 @@ def image_patches(image, patch_size=(16, 16)):
     # for each patch adjust pixel values so they have zero mean and unit variance
     height, width = image.shape
     m, n = patch_size # 16, 16
+    output = []
     
     for row in range(0, height - m + 1, m):
         for col in range(0, width - n + 1, n):
             patch = image[row:row+m, col:col+n]
-    
-    output = []
+            normalized_patch = (patch - np.mean(patch)) / np.std(patch)
+            output.append(normalized_patch)
+            
     return output
 
 
