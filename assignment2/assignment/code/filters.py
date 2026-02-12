@@ -95,6 +95,9 @@ def main():
     # chosen_patches should have those patches stacked vertically/horizontally
     chosen_patches = np.hstack((patches[0], patches[len(patches)//2], patches[-1]))
     save_img(chosen_patches, "./image_patches/q1_patch.png")
+    save_img(patches[0], "./image_patches/patch_1.png")
+    save_img(patches[len(patches)//2], "./image_patches/patch_2.png")
+    save_img(patches[-1], "./image_patches/patch_3.png")
 
     # (b), (c): No code
 
