@@ -93,7 +93,7 @@ def main():
     patches = image_patches(img)
     # Now choose any three patches and save them
     # chosen_patches should have those patches stacked vertically/horizontally
-    chosen_patches = None
+    chosen_patches = np.hstack((patches[0], patches[len(patches)//2], patches[-1]))
     save_img(chosen_patches, "./image_patches/q1_patch.png")
 
     # (b), (c): No code
