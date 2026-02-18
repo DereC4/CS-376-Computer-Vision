@@ -102,6 +102,7 @@ def sobel_operator(image):
                    [-1, -2, -1]])
     Gx = convolve(image, Sx)
     Gy = convolve(image, Sy)
+    # convolution gives us horizontal and vertical gradient
     grad_magnitude = np.sqrt(Gx**2 + Gy**2)
     return Gx, Gy, grad_magnitude
 
