@@ -128,6 +128,12 @@ def main():
     # Calculate the Gaussian kernel described in the question.
     # There is tolerance for the kernel.
     kernel_gaussian = None
+    sigma = 0.572
+    size = 3
+    ax = np.arange(-size // 2 + 1., size // 2 + 1.)
+    xx, yy = np.meshgrid(ax, ax)
+    kernel_gaussian = np.exp(-(xx**2 + yy**2) / (2. * sigma**2))
+    kernel_gaussian = kernel_gaussian / np.sum(kernel_gaussian)
 
     filtered_gaussian = convolve(img, kernel_gaussian)
     save_img(filtered_gaussian, "./gaussian_filter/q2_gaussian.png")
