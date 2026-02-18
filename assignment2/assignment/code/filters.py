@@ -42,7 +42,21 @@ def convolve(image, kernel):
     Output- convolve: H x W
     """
     output = None
+    kernel = np.flipud(np.fliplr(kernel))
+    H, W = image.shape
+    h, w = kernel.shape
+    pad_h = h // 2
+    pad_w = w // 2
+    padded_image = np.pad(image, ((pad_h, pad_h), (pad_w, pad_w)), mode='constant', constant_values=0) 
+    output = np.zeros_like(image)
+
+    for i in range(H):
+        for j in range(W):
+            window = padded_image[i:i+h, j:j+w]
+            output[i, j] = np.sum(window * kernel)
+
     return output
+
 
 
 def edge_detection(image):
