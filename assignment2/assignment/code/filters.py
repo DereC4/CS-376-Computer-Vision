@@ -92,7 +92,9 @@ def sobel_operator(image):
     """
     # TODO: Use convolve() to complete the function
     Gx, Gy, grad_magnitude = None, None, None
-
+    # $S_x$: Detects vertical edges (changes in brightness from left to right).$S_y$: Detects horizontal edges (changes in brightness from top to bottom).
+    
+    
     return Gx, Gy, grad_magnitude
 
 
