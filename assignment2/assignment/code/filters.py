@@ -69,12 +69,16 @@ def edge_detection(image):
     # TODO: Fix kx, ky
     kx = None  # 1 x 3
     ky = None  # 3 x 1
+    kx = np.array([[1, 0, -1]])
+    ky = np.array([[1],[0],[-1]])
+    # surround in []
 
     Ix = convolve(image, kx)
     Iy = convolve(image, ky)
 
     # TODO: Use Ix, Iy to calculate grad_magnitude
     grad_magnitude = None
+    grad_magnitude = np.sqrt(Ix**2 + Iy**2)
 
     return Ix, Iy, grad_magnitude
 
