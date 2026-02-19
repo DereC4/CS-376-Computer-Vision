@@ -73,7 +73,8 @@ def main():
 
     # (b)
     # Define offsets and window size and calulcate corner score
-    u, v, W = None, None, None
+    u, v = 0, 5
+    W = (5, 5)
 
     score = corner_score(img, u, v, W)
     save_img(score, "./feature_detection/corner_score.png")
