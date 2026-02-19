@@ -32,6 +32,16 @@ def gaussian_filter(image, sigma):
     # Similar to Corner detection, use scipy's convolution function.
     # Again, be consistent with the settings (mode = 'reflect').
     output = None
+
+    center = kernel_size // 2
+    ax = np.arange(-center, center + 1.)
+    x, y = np.meshgrid(ax, ax)
+    kernel = np.exp(-(x**2 + y**2) / (2. * sigma**2))
+    
+    kernel = kernel / np.sum(kernel)
+    
+    output = scipy.ndimage.convolve(image, kernel, mode='reflect')
+
     return output
 
 
@@ -50,12 +60,12 @@ def main():
     # First, complete gaussian_filter()
     print("Detecting small polka dots")
     # -- Detect Small Circles
-    sigma_1, sigma_2 = None, None
-    gauss_1 = None  # to implement
-    gauss_2 = None  # to implement
+    sigma_1, sigma_2 = 3.5, 5.0
+    gauss_1 = gaussian_filter(image, sigma_1)
+    gauss_2 = gaussian_filter(image, sigma_2) 
 
     # calculate difference of gaussians
-    DoG_small = None  # to implement
+    DoG_small = gauss_2 - gauss_1 
 
     # visualize maxima
     maxima = find_maxima(DoG_small, k_xy=10)
@@ -66,13 +76,12 @@ def main():
 
     # -- Detect Large Circles
     print("Detecting large polka dots")
-    sigma_1, sigma_2 = None, None
-    gauss_1 = None  # to implement
-    gauss_2 = None  # to implement
+    sigma_1, sigma_2 = 30.0, 45.0 
+    gauss_1 = gaussian_filter(image, sigma_1)  
+    gauss_2 = gaussian_filter(image, sigma_2)  
 
-    # calculate difference of gaussians
-    DoG_large = None  # to implement
-
+    DoG_large = gauss_2 - gauss_1  
+    
     # visualize maxima
     # Value of k_xy is a sugguestion; feel free to change it as you wish.
     maxima = find_maxima(DoG_large, k_xy=10)
@@ -89,8 +98,27 @@ def main():
     # Create directory for cell_detections
     if not os.path.exists("./cell_detections"):
         os.makedirs("./cell_detections")
+    cell_images = ['001cell.png', '051cell.png', '101cell.png', '151cell.png']
+    sigma_1, sigma_2 = 2.0, 3.0 
+    
+    for cell_name in cell_images:
+        img_path = f'./cells/{cell_name}' 
+    
+        cell_img = read_img(img_path)
+        
+        gauss_1 = gaussian_filter(cell_img, sigma_1)
+        gauss_2 = gaussian_filter(cell_img, sigma_2)
 
+        DoG_cells = gauss_2 - gauss_1
 
+        maxima = find_maxima(DoG_cells, k_xy=5)
+        
+        num_cells = np.sum(maxima)
+        print(f"{cell_name}: Detected {num_cells} cells.")
+
+        save_name = cell_name.split('.')[0]
+        visualize_maxima(cell_img, maxima, sigma_1, sigma_2 / sigma_1,
+                            f'./cell_detections/{save_name}_detected.png')
 
 if __name__ == '__main__':
     main()
