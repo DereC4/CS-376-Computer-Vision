@@ -23,6 +23,7 @@ def corner_score(image, u=5, v=5, window_size=(5, 5)):
     Output- results: a image of size H x W
     """
     output = None
+    # score = shifted pixels - origina pixels ) ^2
     return output
 
 
