@@ -2,6 +2,7 @@ import os
 
 import numpy as np
 import scipy.ndimage
+import matplotlib.pyplot as plt
 # Use scipy.ndimage.convolve() for convolution.
 # Use zero padding (Set mode = 'constant'). Refer docs for further info.
 
@@ -120,9 +121,11 @@ def main():
     # (a): Complete harris_detector()
 
     # (b)
-    harris_corners = harris_detector(img)
+    harris_corners = harris_detector(img)   
     save_img(harris_corners, "./feature_detection/harris_response.png")
-
+    plt.figure(figsize=(8, 6))
+    plt.imshow(harris_corners, cmap='viridis') 
+    plt.show()
 
 if __name__ == "__main__":
     main()
