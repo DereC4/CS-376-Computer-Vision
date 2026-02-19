@@ -23,7 +23,17 @@ def corner_score(image, u=5, v=5, window_size=(5, 5)):
     Output- results: a image of size H x W
     """
     output = None
+    
     # score = shifted pixels - origina pixels ) ^2
+    # shift the image 
+    shifted = scipy.ndimage.shift(image, (-v, -u), mode="constant", cval = 0)
+    # (I(x+u, y+v) - I(x,y))^2
+    diff_sq = (image - shifted) ** 2
+    kernel = np.ones(window_size)
+
+    # this sums using convolution
+    # convolution will multiply the matrix element wise, then sum every element
+    output = scipy.ndimage.convolve(diff_sq, kernel, mode='constant', cval=0)
     return output
 
 
