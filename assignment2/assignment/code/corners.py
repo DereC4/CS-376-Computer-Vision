@@ -2,6 +2,7 @@ import os
 
 import numpy as np
 import scipy.ndimage
+import matplotlib.pyplot as plt
 # Use scipy.ndimage.convolve() for convolution.
 # Use zero padding (Set mode = 'constant'). Refer docs for further info.
 
@@ -23,6 +24,17 @@ def corner_score(image, u=5, v=5, window_size=(5, 5)):
     Output- results: a image of size H x W
     """
     output = None
+    
+    # score = shifted pixels - origina pixels ) ^2
+    # shift the image 
+    shifted = scipy.ndimage.shift(image, (-v, -u), mode="constant", cval = 0)
+    # (I(x+u, y+v) - I(x,y))^2
+    diff_sq = (image - shifted) ** 2
+    kernel = np.ones(window_size)
+
+    # this sums using convolution
+    # convolution will multiply the matrix element wise, then sum every element
+    output = scipy.ndimage.convolve(diff_sq, kernel, mode='constant', cval=0)
     return output
 
 
@@ -45,7 +57,29 @@ def harris_detector(image, window_size=(5, 5)):
 
     # For each image location, construct the structure tensor and calculate
     # the Harris response
+    # We don't look at a single pixel in isolation; we look at a window around it. We compute the "Second Moment Matrix" or "Structure Tensor" $M$ for every pixel.$$M = \sum_{\text{window}} \begin{bmatrix} I_x^2 & I_x I_y \\ I_x I_y & I_y^2 \end{bmatrix}$$
+    # more notes
+    # Why sum? Summing averages out noise and gives us the dominant direction in that patch.
+    # Gaussian Weighting: "switch out summing over the window... to summing over the window with a Gaussian weight". This means instead of a simple sum, we apply a Gaussian Blur to the products $I_x^2$, $I_y^2$, and $I_x I_y$.
     response = None
+    kx = np.array([[1., 0., -1.]])
+    ky = np.array([[1.], [0.], [-1.]])
+    Ix = scipy.ndimage.convolve(image, kx, mode='constant', cval=0)
+    Iy = scipy.ndimage.convolve(image, ky, mode='constant', cval=0)
+    Ixx = Ix ** 2
+    Iyy = Iy ** 2
+    Ixy = Ix * Iy
+    sigma = window_size[0] / 6.0
+    Mxx = scipy.ndimage.gaussian_filter(Ixx, sigma, mode='constant', cval=0)
+    Myy = scipy.ndimage.gaussian_filter(Iyy, sigma, mode='constant', cval=0)
+    Mxy = scipy.ndimage.gaussian_filter(Ixy, sigma, mode='constant', cval=0)
+    k = 0.04
+
+    det_M = (Mxx * Myy) - (Mxy ** 2)
+    trace_M = Mxx + Myy
+
+    response = det_M - k * (trace_M ** 2)
+
 
     return response
 
@@ -62,7 +96,8 @@ def main():
 
     # (b)
     # Define offsets and window size and calulcate corner score
-    u, v, W = None, None, None
+    u, v = 0, 5
+    W = (5, 5)
 
     score = corner_score(img, u, v, W)
     save_img(score, "./feature_detection/corner_score.png")
@@ -86,9 +121,11 @@ def main():
     # (a): Complete harris_detector()
 
     # (b)
-    harris_corners = harris_detector(img)
+    harris_corners = harris_detector(img)   
     save_img(harris_corners, "./feature_detection/harris_response.png")
-
+    plt.figure(figsize=(8, 6))
+    plt.imshow(harris_corners, cmap='viridis') 
+    plt.show()
 
 if __name__ == "__main__":
     main()
