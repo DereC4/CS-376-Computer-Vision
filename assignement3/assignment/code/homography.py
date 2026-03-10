@@ -65,6 +65,33 @@ def RANSAC_fit_homography(XY, eps=1, nIters=1000):
     '''
     bestH, bestCount, bestInliers = np.eye(3), -1, np.zeros((XY.shape[0],))
     bestRefit = np.eye(3)
+    N = XY.shape[0]
+    
+    src_pts = XY[:, :2]
+    dst_pts = XY[:, 2:]
+
+    for i in range(nIters):
+        idx = np.random.choice(N, 4, replace=False)
+        sample = XY[idx]
+        
+        H_cand = fit_homography(sample)
+        if H_cand is None: 
+            continue
+        
+        pred_dst = homography_transform(src_pts, H_cand)
+        
+        dist = np.linalg.norm(pred_dst - dst_pts, axis=1)
+        
+        current_inliers = dist < eps
+        count = np.sum(current_inliers)
+        if count > bestCount:
+            bestCount = count
+            bestInliers = current_inliers
+            bestH = H_cand
+    bestRefit = bestH
+    if bestCount >= 4:
+        bestRefit = fit_homography(XY[bestInliers])
+    
     return bestRefit
 
 if __name__ == "__main__":
