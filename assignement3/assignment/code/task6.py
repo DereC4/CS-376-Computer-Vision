@@ -22,6 +22,14 @@ def compute_distance(desc1, desc2):
              ||x - y||^2 = ||x||^2 + ||y||^2 - 2x^T y
     '''
     dist = None
+    x_sq = np.sum(desc1**2, axis=1, keepdims=True)
+    y_sq = np.sum(desc2**2, axis=1)
+    # remember l2 distance is just the basic distance taught in school
+    # sum of squares
+    
+    xy = desc1 @ desc2.T
+    dist = x_sq + y_sq - 2 * xy
+    
     return dist
 
 def find_matches(desc1, desc2, ratioThreshold):
