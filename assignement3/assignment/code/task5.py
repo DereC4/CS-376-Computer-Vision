@@ -23,8 +23,8 @@ def make_synthetic_view(img, corners, size):
     Output - A fronto-parallel view of selected pixels (the book as if the cover is
             parallel to the image plane), using 100 pixels per inch.
     '''
-    h_inches = size[0]
-    w_inches = size[1]
+    h_inches = size[0, 0]
+    w_inches = size[0, 1]
     
     # (100 pixels per inch)
     new_height = int(100 * h_inches)
@@ -41,6 +41,8 @@ def make_synthetic_view(img, corners, size):
     XY = np.hstack((corners, target_corners))
     H = fit_homography(XY)
     result = cv2.warpPerspective(img, H, (new_width, new_height))
+#     docs 
+# applies a perspective transformation to an image using a 3x3 matrix
     
     return result
     
@@ -48,6 +50,15 @@ if __name__ == "__main__":
     # Task 5
 
     case_name = "threebody"
+
+    I = read_img(os.path.join("task5",case_name,"book.jpg"))
+    corners = np.load(os.path.join("task5",case_name,"corners.npy"))
+    size = np.load(os.path.join("task5",case_name,"size.npy"))
+
+    result = make_synthetic_view(I, corners, size)
+    save_img(result, case_name+"_frontoparallel.jpg")
+    
+    case_name = "palmer"
 
     I = read_img(os.path.join("task5",case_name,"book.jpg"))
     corners = np.load(os.path.join("task5",case_name,"corners.npy"))
