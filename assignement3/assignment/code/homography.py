@@ -17,6 +17,23 @@ def fit_homography(XY):
 
     '''
     H = None
+    N = XY.shape[0]
+    A = np.zeros((2 * N, 9))
+    for i in range(N):
+        x, y, x_prime, y_prime = XY[i]
+        A[2*i] = [0, 0, 0, -x, -y, -1, y_prime * x, y_prime * y, y_prime]
+        A[2*i + 1] = [x, y, 1, 0, 0, 0, -x_prime * x, -x_prime * y, -x_prime]
+    AtA = A.T @ A
+    
+    eigenvalues, eigenvectors = np.linalg.eigh(AtA)
+    
+    min_idx = np.argmin(eigenvalues)
+    h = eigenvectors[:, min_idx]
+    
+    H = h.reshape((3, 3))
+    
+    H = H / H[2, 2]
+    
     return H
 
 
