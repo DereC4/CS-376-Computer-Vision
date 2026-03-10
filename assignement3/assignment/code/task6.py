@@ -184,7 +184,6 @@ if __name__ == "__main__":
     
     save_img(match_image, f"Report_6.1_matches_{to_stitch}.jpg")
     
-    print(f"Report 6.1 match image saved successfully for {to_stitch}!")
     
     #Possible starter code; you might want to loop over the task 6 images
     to_stitch = 'lowetag'
@@ -192,5 +191,19 @@ if __name__ == "__main__":
     I2 = read_img(os.path.join('task6',to_stitch,'p2.jpg'))
     res = make_warped(I1,I2)
     save_img(res,"result_"+to_stitch+".jpg")
+    
+    pairs = ['eynsham', 'mertonchapel']
+    
+    for i, folder in enumerate(pairs):
+        p1_path = os.path.join('task6', folder, 'p1.jpg')
+        p2_path = os.path.join('task6', folder, 'p2.jpg')
+        
+        I1 = read_img(p1_path)
+        I2 = read_img(p2_path)
+        
+        res = make_warped(I1, I2)
+        
+        save_name = f"mypanorama{i+1}.jpg"
+        save_img(res, save_name)
     
     
