@@ -22,6 +22,14 @@ def compute_distance(desc1, desc2):
              ||x - y||^2 = ||x||^2 + ||y||^2 - 2x^T y
     '''
     dist = None
+    x_sq = np.sum(desc1**2, axis=1, keepdims=True)
+    y_sq = np.sum(desc2**2, axis=1)
+    # remember l2 distance is just the basic distance taught in school
+    # sum of squares
+    
+    xy = desc1 @ desc2.T
+    dist = x_sq + y_sq - 2 * xy
+    
     return dist
 
 def find_matches(desc1, desc2, ratioThreshold):
@@ -42,7 +50,26 @@ def find_matches(desc1, desc2, ratioThreshold):
              desc2[jj,:] match.
     '''
     matches = []
-    return matches
+    
+    dist = compute_distance(desc1, desc2)
+    
+    sorted_indices = np.argsort(dist, axis=1)
+    
+    N = desc1.shape[0]
+    for i in range(N):
+        best_match_idx = sorted_indices[i, 0]
+        second_best_idx = sorted_indices[i, 1]
+        
+        best_dist = dist[i, best_match_idx]
+        second_best_dist = dist[i, second_best_idx]
+        
+        if second_best_dist > 0:
+            ratio = best_dist / second_best_dist
+            
+            if ratio < ratioThreshold:
+                matches.append([i, best_match_idx])
+                
+    return np.array(matches)
 
 def draw_matches(img1, img2, kp1, kp2, matches):
     '''
@@ -60,10 +87,25 @@ def draw_matches(img1, img2, kp1, kp2, matches):
              the matched keypoints
     Hint: see cv2.line
     '''
-    #Hint:
-    #Use common.get_match_points() to extract keypoint locations
-
-    output = None
+    H1, W1 = img1.shape[:2]
+    H2, W2 = img2.shape[:2]
+    
+    W_max = max(W1, W2)
+    output = np.zeros((H1 + H2, W_max, 3), dtype=img1.dtype)
+    
+    #  paste images
+    output[0:H1, 0:W1] = img1
+    output[H1:H1+H2, 0:W2] = img2
+    
+    # Draw the lines
+    for idx1, idx2 in matches:
+        # Extract x and y coordinates 
+        x1, y1 = int(kp1[idx1, 0]), int(kp1[idx1, 1])
+        
+        x2, y2 = int(kp2[idx2, 0]), int(kp2[idx2, 1] + H1)
+        
+        cv2.line(output, (x1, y1), (x2, y2), (0, 255, 0), 1)
+        
     return output
 
 
@@ -81,8 +123,26 @@ def warp_and_combine(img1, img2, H):
             H: homography mapping betwen them
     Output - V: stitched image of size (?,?,3); unknown since it depends on H
     '''
-    V = None
-    return V
+    h1, w1 = img1.shape[:2]
+    h2, w2 = img2.shape[:2]
+    
+    corners1 = np.array([[0,0], [0,h1], [w1,h1], [w1,0]], dtype=np.float32).reshape(-1,1,2)
+    warped_corners1 = cv2.perspectiveTransform(corners1, H)
+    corners2 = np.array([[0,0], [0,h2], [w2,h2], [w2,0]], dtype=np.float32).reshape(-1,1,2)
+    
+    all_corners = np.concatenate((warped_corners1, corners2), axis=0)
+    [xmin, ymin] = all_corners.min(axis=0).ravel() - 0.5
+    [xmax, ymax] = all_corners.max(axis=0).ravel() + 0.5
+    
+    T = np.array([[1, 0, -xmin], [0, 1, -ymin], [0, 0, 1]])
+    
+    out_size = (int(xmax - xmin), int(ymax - ymin))
+    stitched = cv2.warpPerspective(img1, T @ H, out_size)
+    
+    tx, ty = int(-xmin), int(-ymin)
+    mask = np.any(img2 > 0, axis=2)
+    stitched[ty:ty+h2, tx:tx+w2][mask] = img2[mask]
+    return stitched
 
 
 def make_warped(img1, img2):
@@ -100,15 +160,50 @@ def make_warped(img1, img2):
     The system can fail to work due to either failing to find the homography or
     failing to merge things correctly.
     '''
-    stitched = None
-    return stitched 
+    kp1, desc1 = common.get_AKAZE(img1)
+    kp2, desc2 = common.get_AKAZE(img2)
+    
+    matches = find_matches(desc1, desc2, ratioThreshold=0.75)
+    
+    XY = common.get_match_points(kp1, kp2, matches)
+    H = RANSAC_fit_homography(XY, eps=1, nIters=1000)
+    
+    return warp_and_combine(img1, img2, H)
 
 
 if __name__ == "__main__":
-
+    to_stitch = 'eynsham'
+    I1 = read_img(os.path.join('task6',to_stitch,'p1.jpg'))
+    I2 = read_img(os.path.join('task6',to_stitch,'p2.jpg'))
+    kp1, desc1 = common.get_AKAZE(I1)
+    kp2, desc2 = common.get_AKAZE(I2)
+    
+    matches = find_matches(desc1, desc2, ratioThreshold=0.75)
+    
+    match_image = draw_matches(I1, I2, kp1, kp2, matches)
+    
+    save_img(match_image, f"Report_6.1_matches_{to_stitch}.jpg")
+    
+    
     #Possible starter code; you might want to loop over the task 6 images
     to_stitch = 'lowetag'
     I1 = read_img(os.path.join('task6',to_stitch,'p1.jpg'))
     I2 = read_img(os.path.join('task6',to_stitch,'p2.jpg'))
     res = make_warped(I1,I2)
     save_img(res,"result_"+to_stitch+".jpg")
+    
+    pairs = ['eynsham', 'mertonchapel']
+    
+    for i, folder in enumerate(pairs):
+        p1_path = os.path.join('task6', folder, 'p1.jpg')
+        p2_path = os.path.join('task6', folder, 'p2.jpg')
+        
+        I1 = read_img(p1_path)
+        I2 = read_img(p2_path)
+        
+        res = make_warped(I1, I2)
+        
+        save_name = f"mypanorama{i+1}.jpg"
+        save_img(res, save_name)
+    
+    

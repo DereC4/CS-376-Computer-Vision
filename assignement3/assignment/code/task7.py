@@ -7,6 +7,7 @@ from common import save_img, read_img
 from homography import homography_transform, RANSAC_fit_homography
 import cv2
 import os
+from task6 import find_matches
 
 def task7_warp_and_combine(img1, img2, H):
     '''
@@ -24,7 +25,23 @@ def task7_warp_and_combine(img1, img2, H):
                 but make sure in V, for pixels covered by both img1 and warped img2,
                 you see only img2
     '''
-    V = None
+    h_s, w_s = img1.shape[:2]
+    h_t, w_t = img2.shape[:2]
+    
+    transfer_corners = np.array([
+        [0, 0],
+        [w_t - 1, 0],
+        [w_t - 1, h_t - 1],
+        [0, h_t - 1]
+    ], dtype=np.float32).reshape(-1, 1, 2)
+    
+    warped_transfer = cv2.warpPerspective(img2, H, (w_s, h_s))
+    
+    mask = np.any(warped_transfer > 0, axis=2)
+    
+    V = img1.copy()
+    V[mask] = warped_transfer[mask]
+    
     return V
 
 def improve_image(scene, template, transfer):
@@ -42,9 +59,26 @@ def improve_image(scene, template, transfer):
        keypoint as opposed to the opposite, but be careful about directions of the
        estimated homography and warping!
     '''
-    augment = None
+    kp_s, desc_s = common.get_AKAZE(scene)
+    kp_t, desc_t = common.get_AKAZE(template)
+    
+    matches = find_matches(desc_t, desc_s, ratioThreshold=0.7)
+    
+    XY = common.get_match_points(kp_t, kp_s, matches)
+    H = RANSAC_fit_homography(XY, eps=1.0, nIters=1000)
+    
+    augment = task7_warp_and_combine(scene, transfer, H)
+    
     return augment
 
 if __name__ == "__main__":
     # Task 7
-    pass
+    p_f = os.path.join('task7', 'scenes', 'florence')
+    p_s = os.path.join('task7', 'seals')
+
+    scene_img = read_img(os.path.join(p_f, 'scene.jpg'))
+    template_img = read_img(os.path.join(p_f, 'template.png'))
+    transfer_img = read_img(os.path.join(p_s, 'ut.png'))
+    
+    result = improve_image(scene_img, template_img, transfer_img)
+    save_img(result, 'task7_augmented_result.jpg')
