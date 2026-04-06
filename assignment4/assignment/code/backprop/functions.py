@@ -171,7 +171,7 @@ def f3(s1, s2, y):
         L = -math.log(p1)
     else:
         L = -math.log(p2)
-        
+
     ###########################################################################
     #                              END OF YOUR CODE                           #
     ###########################################################################
@@ -186,6 +186,38 @@ def f3(s1, s2, y):
     #                                                                         #
     # HINT: You may need an if statement to backprop through the choose node  #
     ###########################################################################
+    # log node becomes -1/x 
+    # then choose node is just the thing if p = 1
+    # then at division node
+    grad_L = 1.0
+    if y == 1:
+        grad_p1 = grad_L * (-1.0 / p1)
+        grad_p2 = 0.0
+    else:
+        grad_p1 = 0.0
+        grad_p2 = grad_L * (-1.0 / p2)
+
+    # Division nodes
+    grad_d_from_p1 = grad_p1 * (-e1 / (d**2))
+    grad_d_from_p2 = grad_p2 * (-e2 / (d**2))
+    grad_d = grad_d_from_p1 + grad_d_from_p2
+    
+    # Addition node
+    grad_e1_from_d = grad_d * 1.0
+    grad_e2_from_d = grad_d * 1.0
+    
+    # The numerators in the division nodes
+    grad_e1_from_p1 = grad_p1 * (1.0 / d)
+    grad_e2_from_p2 = grad_p2 * (1.0 / d)
+    
+    # Sum gradients for copies of e1 and e2
+    grad_e1 = grad_e1_from_p1 + grad_e1_from_d
+    grad_e2 = grad_e2_from_p2 + grad_e2_from_d
+    
+    # Exponential nodes
+    grad_s1 = grad_e1 * math.exp(s1)
+    grad_s2 = grad_e2 * math.exp(s2)
+
     ###########################################################################
     #                              END OF YOUR CODE                           #
     ###########################################################################
