@@ -95,6 +95,11 @@ def f2(x):
     # TODO: Implement the forward pass for the computational graph f2 shown   #
     # in the homework description. Store the output in the variable y.        #
     ###########################################################################
+    d = x * 2.0
+    e = math.exp(d)
+    t = e - 1.0
+    b_val = e + 1.0
+    y = t / b_val
     ###########################################################################
     #                              END OF YOUR CODE                           #
     ###########################################################################
@@ -106,6 +111,22 @@ def f2(x):
     # in the homework description. Store the gradients for each input         #
     # variable in the corresponding grad variagbles defined above.            #
     ###########################################################################
+    grad_y = 1.0
+    
+    # Division node: y = t / b_val
+    grad_t = grad_y * (1.0 / b_val)
+    grad_b_val = grad_y * (-t / (b_val**2))
+    
+    # +/- nodes: t = e - 1.0, b_val = e + 1.0
+    grad_e_from_t = grad_t * 1.0
+    grad_e_from_b = grad_b_val * 1.0
+    grad_e = grad_e_from_t + grad_e_from_b # Sum gradients for copies
+    
+    # Exp node: e = exp(d)
+    grad_d = grad_e * math.exp(d)
+    
+    # Multiply node: d = x * 2
+    grad_x = grad_d * 2.0
     ###########################################################################
     #                              END OF YOUR CODE                           #
     ###########################################################################
@@ -140,6 +161,17 @@ def f3(s1, s2, y):
     # TODO: Implement the forward pass for the computational graph f3 shown   #
     # in the homework description. Store the loss in the variable L.          #
     ###########################################################################
+    e1 = math.exp(s1)
+    e2 = math.exp(s2)
+    d = e1 + e2
+    p1 = e1 / d
+    p2 = e2 / d
+    # kinda fun lol but backprop is pain
+    if y == 1:
+        L = -math.log(p1)
+    else:
+        L = -math.log(p2)
+        
     ###########################################################################
     #                              END OF YOUR CODE                           #
     ###########################################################################
