@@ -27,6 +27,11 @@ class TwoLayerNet(Classifier):
         #######################################################################
         # TODO: Initialize the weights and biases of a two-layer network.     #
         #######################################################################
+        self.W1 = np.random.randn(input_dim, hidden_dim) * weight_scale
+        self.b1 = np.zeros(hidden_dim)
+        
+        self.W2 = np.random.randn(hidden_dim, num_classes) * weight_scale
+        self.b2 = np.zeros(num_classes)
         #######################################################################
         #                          END OF YOUR CODE                           #
         #######################################################################
@@ -36,6 +41,12 @@ class TwoLayerNet(Classifier):
         #######################################################################
         # TODO: Build a dict of all learnable parameters of this model.       #
         #######################################################################
+        params = {
+            'W1': self.W1,
+            'b1': self.b1,
+            'W2': self.W2,
+            'b2': self.b2
+        }
         #######################################################################
         #                          END OF YOUR CODE                           #
         #######################################################################
@@ -48,6 +59,10 @@ class TwoLayerNet(Classifier):
         # for the input data X. Store into cache any data that will be needed #
         # during the backward pass.                                           #
         #######################################################################
+        out1, cache1 = fc_forward(X, self.W1, self.b1)
+        out2, cache2 = relu_forward(out1)
+        scores, cache3 = fc_forward(out2, self.W2, self.b2)
+        cache = (cache1, cache2, cache3)
         #######################################################################
         #                          END OF YOUR CODE                           #
         #######################################################################
@@ -61,6 +76,18 @@ class TwoLayerNet(Classifier):
         # above. The grads dict should give gradients for all parameters in   #
         # the dict returned by model.parameters().                            #
         #######################################################################
+        cache1, cache2, cache3 = cache
+        
+        grad_out2, grad_W2, grad_b2 = fc_backward(grad_scores, cache3)
+        grad_out1 = relu_backward(grad_out2, cache2)
+        grad_X, grad_W1, grad_b1 = fc_backward(grad_out1, cache1)
+        
+        grads = {
+            'W1': grad_W1,
+            'b1': grad_b1,
+            'W2': grad_W2,
+            'b2': grad_b2
+        }
         #######################################################################
         #                          END OF YOUR CODE                           #
         #######################################################################

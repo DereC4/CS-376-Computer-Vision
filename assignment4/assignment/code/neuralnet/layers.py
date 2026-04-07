@@ -21,6 +21,13 @@ def fc_forward(x, w, b):
     ###########################################################################
     # TODO: Implement the forward pass. Store the result in out.              #
     ###########################################################################
+    N = x.shape[0]
+    x_reshaped = x.reshape(N, -1)
+    
+    # out = XW + b
+    out = x_reshaped.dot(w) + b
+    
+    # foward pass
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################
@@ -49,6 +56,15 @@ def fc_backward(grad_out, cache):
     ###########################################################################
     # TODO: Implement the backward pass for the fully-connected layer         #
     ###########################################################################
+    N = x.shape[0]
+    x_reshaped = x.reshape(N, -1)
+    # calculus here
+    # gradient W is input X transposed, multiplied by upstream gradients, and gradient of bias is the sum of upstream gradients
+    grad_x_reshaped = grad_out.dot(w.T)
+    grad_x = grad_x_reshaped.reshape(x.shape) # Reshape back to original x shape
+    
+    grad_w = x_reshaped.T.dot(grad_out)
+    grad_b = np.sum(grad_out, axis=0)
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################
@@ -70,6 +86,9 @@ def relu_forward(x):
     ###########################################################################
     # TODO: Implement the ReLU forward pass.                                  #
     ###########################################################################
+    # forward is just max 0 , x
+    # Backward - If the original input was greater than 0, it passes the upstream gradient through unchanged (multiplies by 1). If the input was less than 0, it kills the gradient (multiplies by 0).
+    out = np.maximum(0, x)
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################
@@ -92,6 +111,7 @@ def relu_backward(grad_out, cache):
     ###########################################################################
     # TODO: Implement the ReLU backward pass.                                 #
     ###########################################################################
+    grad_x = grad_out * (x > 0)
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################
@@ -139,6 +159,18 @@ def softmax_loss(x, y):
     ###########################################################################
     # TODO: Implement softmax loss                                            #
     ###########################################################################
+    N = x.shape[0]
+    
+    shifted_x = x - np.max(x, axis=1, keepdims=True)
+    exps = np.exp(shifted_x)
+    probs = exps / np.sum(exps, axis=1, keepdims=True)
+    
+    correct_class_probs = probs[np.arange(N), y]
+    loss = -np.sum(np.log(correct_class_probs)) / N
+    
+    grad_x = probs.copy()
+    grad_x[np.arange(N), y] -= 1
+    grad_x /= N
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################
@@ -163,6 +195,8 @@ def l2_regularization(w, reg):
     ###########################################################################
     # TODO: Implement L2 regularization.                                      #
     ###########################################################################
+    loss = 0.5 * reg * np.sum(w * w)
+    grad_w = reg * w
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################
