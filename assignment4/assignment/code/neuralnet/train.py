@@ -35,9 +35,9 @@ def main(args):
 
     # Optimization hyperparameters.
     batch_size = 128
-    num_epochs = 15
-    learning_rate = 1e-3
-    reg = 0.1
+    num_epochs = 20
+    learning_rate = 1e-2
+    reg = 0.05
 
     ###########################################################################
     # TODO: Set hyperparameters for training your model. You can change any   #

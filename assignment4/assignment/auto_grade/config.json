@@ -1,0 +1,44 @@
+{
+    "assignment_name": "HW1 - Numpy and Image Processing",
+    "required_files": [
+        "backprop/functions.py",
+        "backprop/backprop.py",
+        "neuralnet/classifier.py",
+        "neuralnet/layers.py",
+        "neuralnet/optim.py",
+        "neuralnet/train.py",
+        "neuralnet/two_layer_net.py"
+    ],
+    "optional_files": [
+        "backprop/backprop-data.pkl",
+        "backprop/unit_tests_1_1.py",
+        "neuralnet/check_softmax_stability.py",
+        "neuralnet/data.py",
+        "neuralnet/gradcheck_classifier.py",
+        "neuralnet/gradcheck_layers.py",
+        "neuralnet/download_cifar.sh",
+        "neuralnet/linear_classifier.py",
+        "neuralnet/utils.py",
+        "neuralnet/test.py",
+        "backprop/unit_tests_1_1.py",
+        "neuralnet/unit_tests_2.py",
+        "neuralnet/unit_tests_3.py"
+    ],
+    "tests": [
+        {
+            "test_file": "backprop/unit_tests_1_1.py",
+            "points": 10,
+            "description": "1_1_Backprop"
+        },
+        {
+            "test_file": "neuralnet/unit_tests_2.py",
+            "points": 10,
+            "description": "2_Layers"
+        },
+        {
+            "test_file": "neuralnet/unit_tests_3.py",
+            "points": 20,
+            "description": "3_Two_layer_net"
+        }
+    ]
+}
