@@ -28,22 +28,27 @@ parser.add_argument(
 
 def main(args):
     # How much data to use for training
-    num_train = 20000
+    num_train = 200
 
     # Model architecture hyperparameters.
-    hidden_dim = 128
+    hidden_dim = 256
 
     # Optimization hyperparameters.
-    batch_size = 128
-    num_epochs = 20
-    learning_rate = 1e-2
-    reg = 0.05
+    batch_size = 200
+    num_epochs = 100
+    learning_rate = 1e-1
+    reg = 0.0
 
     ###########################################################################
     # TODO: Set hyperparameters for training your model. You can change any   #
     # of the hyperparameters above.                                           #
     ###########################################################################
-    
+    num_train=1000
+    hidden_dim = 1024
+    batch_size = 128
+    num_epochs = 350
+    learning_rate = 4e-1
+    reg = 0.0
     ###########################################################################
     #                           END OF YOUR CODE                              #
     ###########################################################################
