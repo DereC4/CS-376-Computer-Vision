@@ -43,6 +43,7 @@ def main(args):
     # TODO: Set hyperparameters for training your model. You can change any   #
     # of the hyperparameters above.                                           #
     ###########################################################################
+    
     ###########################################################################
     #                           END OF YOUR CODE                              #
     ###########################################################################
@@ -112,6 +113,18 @@ def training_step(model, X_batch, y_batch, reg):
     ###########################################################################
     # TODO: Compute the loss and gradient for one training iteration.         #
     ###########################################################################
+    scores, cache = model.forward(X_batch)
+    data_loss, grad_scores = softmax_loss(scores, y_batch)
+    grads = model.backward(grad_scores, cache)
+    reg_loss = 0.0
+    
+    for param_name, param_val in model.parameters().items():
+        if param_name.startswith('W'):
+            layer_reg_loss, layer_reg_grad = l2_regularization(param_val, reg)
+            reg_loss += layer_reg_loss
+            grads[param_name] += layer_reg_grad
+            
+    loss = data_loss + reg_loss
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################

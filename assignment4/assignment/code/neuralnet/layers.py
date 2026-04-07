@@ -195,6 +195,8 @@ def l2_regularization(w, reg):
     ###########################################################################
     # TODO: Implement L2 regularization.                                      #
     ###########################################################################
+    # L2 Regularization: Penalizes huge weights to prevent overfitting.
+    # copy pasted latex Forward: $Loss = \frac{1}{2} \cdot \text{reg} \cdot \sum W^2$.Backward: The derivative is simply $\text{reg} \cdot W$.
     loss = 0.5 * reg * np.sum(w * w)
     grad_w = reg * w
     ###########################################################################
