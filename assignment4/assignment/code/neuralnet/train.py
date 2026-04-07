@@ -31,13 +31,13 @@ def main(args):
     num_train = 20000
 
     # Model architecture hyperparameters.
-    hidden_dim = 16
+    hidden_dim = 128
 
     # Optimization hyperparameters.
     batch_size = 128
-    num_epochs = 10
-    learning_rate = 1e-4
-    reg = 1.0
+    num_epochs = 15
+    learning_rate = 1e-3
+    reg = 0.1
 
     ###########################################################################
     # TODO: Set hyperparameters for training your model. You can change any   #
