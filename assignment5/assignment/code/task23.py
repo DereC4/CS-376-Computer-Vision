@@ -117,6 +117,33 @@ def find_triangulation(K1, K2, F, pts1, pts2):
     ###########################################################################
     # TODO: Your code here                                                    #
     ###########################################################################
+    E = K2.T @ F @ K1
+    print("testtesttest:\n", E)
+
+    R1, R2, t = cv2.decomposeEssentialMat(E)
+    M1 = K1 @ np.hstack((np.eye(3), np.zeros((3, 1))))
+    
+    M2s = [
+        K2 @ np.hstack((R1, t)),
+        K2 @ np.hstack((R1, -t)),
+        K2 @ np.hstack((R2, t)),
+        K2 @ np.hstack((R2, -t))
+    ]
+
+    best_num_front = -1
+    best_pcd = None
+
+    for M2 in M2s:
+        X_homo = cv2.triangulatePoints(M1, M2, pts1.T, pts2.T)
+        X_homo /= X_homo[3]
+        w1 = (M1 @ X_homo)[2]
+        w2 = (M2 @ X_homo)[2]
+        num_front = np.sum((w1 > 0) & (w2 > 0))
+        if num_front > best_num_front:
+            best_num_front = num_front
+            best_pcd = X_homo.T 
+            
+    pcd = best_pcd
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################
@@ -161,7 +188,7 @@ if __name__ == '__main__':
         draw_epipolar(img1, img2, F, pts1[::10, :], pts2[::10, :],
                       epi1=e1, epi2=e2, filename=outname)
 
-        if 0:
+        if 1:
             #you can turn this on or off
             pcd = find_triangulation(K1, K2, F, pts1, pts2)
             visualize_pcd(pcd,
