@@ -191,7 +191,7 @@ if __name__ == '__main__':
         if 1:
             #you can turn this on or off
             pcd = find_triangulation(K1, K2, F, pts1, pts2)
-            visualize_pcd(pcd,
+            visualize_pcd(pcd.T,
                           filename=os.path.join(output, name + "_rec.png"))
 
 
