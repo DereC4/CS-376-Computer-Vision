@@ -59,7 +59,7 @@ def find_fundamental_matrix(shape, pts1, pts2):
 
     F = T.T @ F_rank2 @ T
 
-    F = np.eye(3)
+    # F = np.eye(3)
     return F
 
 
