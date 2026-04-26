@@ -30,6 +30,35 @@ def find_fundamental_matrix(shape, pts1, pts2):
     #Your answer should be close once you've divided by the last entry
     FOpenCV, _ = cv2.findFundamentalMat(pts1, pts2, cv2.FM_8POINT)
 
+    h, w = shape
+    s = np.sqrt(h**2 + w**2)
+    T = np.array([
+        [1/s, 0,   -w/(2*s)],
+        [0,   1/s, -h/(2*s)],
+        [0,   0,   1]
+    ])
+
+    pts1_homo = homogenize(pts1)
+    pts2_homo = homogenize(pts2)
+    
+    pts1_norm = (T @ pts1_homo.T).T
+    pts2_norm = (T @ pts2_homo.T).T
+
+    N = pts1.shape[0]
+    U = np.zeros((N, 9))
+    for i in range(N):
+        u, v, _ = pts1_norm[i]
+        u_prime, v_prime, _ = pts2_norm[i]
+        U[i] = [u_prime*u, u_prime*v, u_prime, v_prime*u, v_prime*v, v_prime, u, v, 1]
+
+    _, _, Vt = np.linalg.svd(U)
+    F_init = Vt[-1].reshape(3, 3)
+
+    U_f, S_f, Vt_f = np.linalg.svd(F_init)
+    F_rank2 = U_f @ np.diag(S_f) @ Vt_f
+
+    F = T.T @ F_rank2 @ T
+
     F = np.eye(3)
     return F
 
@@ -51,6 +80,11 @@ def compute_epipoles(F):
     ###########################################################################
     # TODO: Your code here                                                    #
     ###########################################################################
+    _, _, Vt1 = np.linalg.svd(F)
+    e1 = Vt1[-1]
+    
+    _, _, Vt2 = np.linalg.svd(F.T)
+    e2 = Vt2[-1]
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################

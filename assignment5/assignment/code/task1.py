@@ -24,9 +24,6 @@ def find_projection(pts2d, pts3d):
     ###########################################################################
     # TODO: Your code here                                                    #
     ###########################################################################
-    ###########################################################################
-    #                             END OF YOUR CODE                            #
-    ###########################################################################
     N = pts2d.shape[0]
     A = np.zeros((2 * N, 12))
     
@@ -47,6 +44,11 @@ def find_projection(pts2d, pts3d):
     U, S, Vt = np.linalg.svd(A)
     
     M = Vt[-1].reshape(3, 4)
+    print("Matrix M:\n", M)
+    ###########################################################################
+    #                             END OF YOUR CODE                            #
+    ###########################################################################
+    
     return M
 
 def compute_distance(pts2d, pts3d):
@@ -67,6 +69,18 @@ def compute_distance(pts2d, pts3d):
     ###########################################################################
     # TODO: Your code here                                                    #
     ###########################################################################
+    
+    # use util class 
+    M = find_projection(pts2d, pts3d)
+    
+    pts3d_homo = utils.homogenize(pts3d)
+    
+    projected_pts_homo = (M @ pts3d_homo.T).T
+    
+    projected_pts_2d = utils.dehomogenize(projected_pts_homo)
+    
+    distances = np.linalg.norm(projected_pts_2d - pts2d, axis=1)
+    distance = np.mean(distances)
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################
