@@ -1,0 +1,42 @@
+{
+    "assignment_name": "HW5 - Computer Vision Fundamentals",
+    "required_files": [
+        "task1.py",
+        "task23.py"
+    ],
+    "optional_files": [
+        "utils.py",
+        "unit_tests_1_1.py",
+        "unit_tests_1_2.py",
+        "unit_tests_2_1.py",
+        "unit_tests_2_2.py",
+        "unit_tests_3_1.py"
+    ],
+    "tests": [
+        {
+            "test_file": "unit_tests_1_1.py",
+            "points": 1,
+            "description": "Find Projection"
+        },
+        {
+            "test_file": "unit_tests_1_2.py",
+            "points": 1,
+            "description": "Compute Distance"
+        },
+        {
+            "test_file": "unit_tests_2_1.py",
+            "points": 1,
+            "description": "Find Fundamental Matrix"
+        },
+        {
+            "test_file": "unit_tests_2_2.py",
+            "points": 1,
+            "description": "Compute Epipoles"
+        },
+        {
+            "test_file": "unit_tests_3_1.py",
+            "points": 1,
+            "description": "Find Triangulation"
+        }
+    ]
+}
