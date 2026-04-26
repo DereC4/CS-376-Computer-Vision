@@ -1,0 +1,2 @@
+submission_id,score_find_projection,errors_find_projection,score_compute_distance,errors_compute_distance,score_find_fundamental_matrix,errors_find_fundamental_matrix,score_compute_epipoles,errors_compute_epipoles,score_find_triangulation,errors_find_triangulation
+code,1,,1,,1,,1,,1,
